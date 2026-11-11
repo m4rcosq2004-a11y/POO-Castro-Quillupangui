@@ -1,0 +1,7 @@
+1;Biblioteca EPN;BIBLIOTECA;-0.21;-78.489;true;true
+5;Centro Cultural EPN;BIBLIOTECA;-0.2108;-78.488;true;false
+4;Cafe Libro;CAFETERIA;-0.209;-78.49;false;true
+2;Cafeteria El Giron;CAFETERIA;-0.2115;-78.4875;true;true
+3;Mall El Jardin;CENTRO_COMERCIAL;-0.187;-78.485;true;true
+6;Universidad Catolica;OTRO;-20.25;-58.24;true;false
+7;Vaco y Vaca;CAFETERIA;-50.26;-80.52;true;true

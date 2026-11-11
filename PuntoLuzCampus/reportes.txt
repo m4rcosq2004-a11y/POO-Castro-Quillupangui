@@ -1,0 +1,2 @@
+1;7;SIN_LUZ
+2;1;CON_LUZ
