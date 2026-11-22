@@ -14,7 +14,8 @@ public class CajaRegistradora {
             new Producto("Esfero", 0.75, 50),
             new Producto("Borrador", 0.40, 30),
             new Producto("Regla", 1.20),
-            new Producto("Carpeta", 3.10, 8)
+            new Producto("Carpeta", 3.10, 8),
+            new ProductoPerecible("Yogur", 1.20, 8, 2)
         };
 
         int[] carrito = new int[catalogo.length];
@@ -66,7 +67,12 @@ public class CajaRegistradora {
                     for (int i = 0; i < catalogo.length; i++) {
                         if (carrito[i] > 0) {
                             Producto prod = catalogo[i];
-                            double linea = prod.calcularSubtotal(carrito[i]);
+                            double linea;
+                            if (prod instanceof ProductoPerecible pp) {
+                                linea = pp.calcularSubtotalConDescuento(carrito[i]);
+                            } else {
+                                linea = prod.calcularSubtotal(carrito[i]);
+                            }
                             subtotal += linea;
                             System.out.printf("%-10s %2d x %6.2f   %6.2f%n",
                                     prod.getNombre(), carrito[i],
