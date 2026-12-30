@@ -1,0 +1,154 @@
+@startuml
+' Diagrama de Clases UML hasta Herencia (Paso 4 - Ingenieria Inversa)
+' Paquete: epn.edu.ec.punto_luz (7 clases del dominio, excluye PruebaPuntoLuz)
+' Solo generalizaciones (extends); asociaciones/agregaciones/composiciones corresponden a S10.
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide circle
+
+package "epn.edu.ec.punto_luz" {
+
+  abstract class Lugar {
+    + {static} EPN_LAT: double = -0.2104 {readOnly}
+    + {static} EPN_LON: double = -78.4889 {readOnly}
+    + {static} KM_POR_GRADO: double = 111.0 {readOnly}
+    - id: int {readOnly}
+    - nombre: String
+    - latitud: double
+    - longitud: double
+    - tieneEnchufes: boolean
+    - tieneWifi: boolean
+    --
+    # Lugar(id: int, nombre: String, latitud: double, longitud: double, tieneEnchufes: boolean, tieneWifi: boolean)
+    + getId(): int
+    + getNombre(): String
+    + getLatitud(): double
+    + getLongitud(): double
+    + isTieneEnchufes(): boolean
+    + isTieneWifi(): boolean
+    + setNombre(nombre: String): boolean
+    + setLatitud(latitud: double): boolean
+    + setLongitud(longitud: double): boolean
+    + setTieneEnchufes(tieneEnchufes: boolean): void
+    + setTieneWifi(tieneWifi: boolean): void
+    + distancia(latOrigen: double, lonOrigen: double): double
+    + distancia(): double
+    + tienePlantaElectrica(): boolean
+    + {abstract} getTipo(): String
+    + {abstract} getInfoExtra(): String
+    + {abstract} formatoArchivo(): String
+    + toString(): String
+  }
+
+  class Biblioteca extends Lugar {
+    + {static} TIPO: String = "BIBLIOTECA" {readOnly}
+    - capacidadPuestos: int
+    - requiereCarnet: boolean
+    --
+    + Biblioteca(id: int, nombre: String, latitud: double, longitud: double, tieneEnchufes: boolean, tieneWifi: boolean, capacidadPuestos: int, requiereCarnet: boolean)
+    + getCapacidadPuestos(): int
+    + isRequiereCarnet(): boolean
+    + setCapacidadPuestos(capacidadPuestos: int): boolean
+    + setRequiereCarnet(requiereCarnet: boolean): void
+    + getTipo(): String
+    + getInfoExtra(): String
+    + formatoArchivo(): String
+    + toString(): String
+  }
+
+  class Cafeteria extends Lugar {
+    + {static} TIPO: String = "CAFETERIA" {readOnly}
+    - consumoMinimo: double
+    - tienePlanta: boolean
+    --
+    + Cafeteria(id: int, nombre: String, latitud: double, longitud: double, tieneEnchufes: boolean, tieneWifi: boolean, consumoMinimo: double, tienePlanta: boolean)
+    + getConsumoMinimo(): double
+    + isTienePlanta(): boolean
+    + setConsumoMinimo(consumoMinimo: double): boolean
+    + setTienePlanta(tienePlanta: boolean): void
+    + getTipo(): String
+    + tienePlantaElectrica(): boolean
+    + getInfoExtra(): String
+    + formatoArchivo(): String
+    + toString(): String
+  }
+
+  class CentroComercial extends Lugar {
+    + {static} TIPO: String = "CENTRO_COMERCIAL" {readOnly}
+    - numeroLocales: int
+    - tienePlanta: boolean
+    --
+    + CentroComercial(id: int, nombre: String, latitud: double, longitud: double, tieneEnchufes: boolean, tieneWifi: boolean, numeroLocales: int, tienePlanta: boolean)
+    + getNumeroLocales(): int
+    + isTienePlanta(): boolean
+    + setNumeroLocales(numeroLocales: int): boolean
+    + setTienePlanta(tienePlanta: boolean): void
+    + getTipo(): String
+    + tienePlantaElectrica(): boolean
+    + getInfoExtra(): String
+    + formatoArchivo(): String
+    + toString(): String
+  }
+
+  class Reporte {
+    + {static} ESTADO_CON_LUZ: String = "CON_LUZ" {readOnly}
+    + {static} ESTADO_SIN_LUZ: String = "SIN_LUZ" {readOnly}
+    + {static} ESTADO_DESCONOCIDO: String = "DESCONOCIDO" {readOnly}
+    - idReporte: int {readOnly}
+    - idLugar: int {readOnly}
+    - estadoLuz: String
+    - minutosTranscurridos: long
+    --
+    + Reporte(idReporte: int, idLugar: int, estadoLuz: String, minutosTranscurridos: long)
+    + Reporte(idReporte: int, idLugar: int, estadoLuz: String)
+    - esEstadoValido(estado: String): boolean
+    + getIdReporte(): int
+    + getIdLugar(): int
+    + getEstadoLuz(): String
+    + getMinutosTranscurridos(): long
+    + setEstadoLuz(estadoLuz: String): boolean
+    + setMinutosTranscurridos(minutos: long): boolean
+    + formatoArchivo(): String
+    + toString(): String
+  }
+
+  class GestorLugares {
+    - {static} ARCHIVO_LUGARES: String = "lugares.txt" {readOnly}
+    - {static} ARCHIVO_REPORTES: String = "reportes.txt" {readOnly}
+    - listaLugares: ArrayList<Lugar>
+    - listaReportes: ArrayList<Reporte>
+    - contadorReportes: int
+    --
+    + GestorLugares()
+    + getListaLugares(): ArrayList<Lugar>
+    + getListaReportes(): ArrayList<Reporte>
+    + cargarArchivos(): void
+    - reconstruirLugar(linea: String): Lugar
+    - cargarDatosIniciales(): void
+    + guardarLugaresEnArchivo(): void
+    + guardarReportesEnArchivo(): void
+    + agregarLugar(nuevoLugar: Lugar): boolean
+    + registrarReporte(idLugar: int, estado: String, minutos: long): boolean
+    + registrarReporte(idLugar: int, estado: String): boolean
+    + estadoActual(idLugar: int): String
+    + antiguedadReporte(idLugar: int): long
+    + filtrar(soloEnchufes: boolean, soloWifi: boolean, tipoFiltro: String): ArrayList<Lugar>
+    + filtrarConPlanta(): ArrayList<Lugar>
+    + ordenarPorDistancia(lista: ArrayList<Lugar>): void
+    + buscarPorId(id: int): Lugar
+  }
+
+  class Main {
+    --
+    ~ {static} leerEntero(sc: Scanner, mensaje: String): int
+    ~ {static} leerDouble(sc: Scanner, mensaje: String): double
+    + {static} main(args: String[]): void
+    - {static} mostrarLista(gestor: GestorLugares, lista: ArrayList<Lugar>): void
+    - {static} menuFiltrar(gestor: GestorLugares, sc: Scanner): void
+    - {static} menuRegistrarReporte(gestor: GestorLugares, sc: Scanner): void
+    - {static} menuAgregarLugar(gestor: GestorLugares, sc: Scanner): void
+  }
+
+}
+@enduml
